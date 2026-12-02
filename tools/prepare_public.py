@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 # Explicit allowlist: no internal checkpoints, local reports, raw logs or binaries.
 PUBLIC_FILES=(
     "README.md","LICENSE","SECURITY.md","CONTRIBUTING.md","CHANGELOG.md",".gitignore",".gitattributes",".github/workflows/ci.yml",
-    "aegis_protocol.py","aegis_engine.py","aegis_process.py","aegis_replay.py","aegis_cli.py","aegis_dx.py","aegis_recovery.py","aegis_dashboard.py",
+    "aegis_protocol.py","aegis_engine.py","aegis_process.py","aegis_replay.py","aegis_cli.py","aegis_dx.py","aegis_recovery.py","aegis_dashboard.py","aegis_gate.py",
     "schemas/contract-v1.schema.json","schemas/receipt-v1.schema.json","examples/contract.json",
     "skills/aegis-verification/SKILL.md","skills/aegis-verification/references/cli.md",
     "skills/aegis-verification/references/reporting.md","skills/aegis-verification/assets/contract.json",
@@ -19,7 +19,7 @@ PUBLIC_FILES=(
     "tools/build_zipapp.py","tools/demo.py","tools/install_skill.py","tools/validate_skill.py","tools/benchmark_engine.py","tools/benchmark_agent.py","tools/prepare_public.py",
     "docs/protocol-v1.md","docs/runner.md","docs/verification.md","docs/agent-compatibility.md",
     "docs/security-review.md","docs/comparison.md","docs/release-policy.md","docs/engine-benchmark.json","docs/developer-experience.md","docs/alpha-readiness.md",
-    "evals/agent-cases.json","evals/pilot-001-results.json","tests/test_suite.py","tests/test_recovery.py","tests/test_dashboard.py","tests/test_agent_benchmark.py","docs/skills-suite.md","docs/context-recovery.md","docs/evidence-dashboard.md","docs/agent-benchmark.md",
+    "evals/agent-cases.json","evals/pilot-001-results.json","evals/pilot-002-results.json","tests/test_suite.py","tests/test_recovery.py","tests/test_dashboard.py","tests/test_agent_benchmark.py","tests/test_gate.py","docs/skills-suite.md","docs/context-recovery.md","docs/evidence-dashboard.md","docs/agent-benchmark.md","docs/completion-gate.md",
     "skills/aegis-contract/SKILL.md","skills/aegis-baseline/SKILL.md",
     "skills/aegis-regression/SKILL.md","skills/aegis-recovery/SKILL.md","skills/aegis-release/SKILL.md"
 )

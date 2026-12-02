@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Completion gate and compact guidance
+
+- Add an opt-in read-only completion gate that independently evaluates current sealed evidence and reports claim disagreement.
+- Shorten verification guidance and distinguish current failures from missing or stale evidence.
+- Publish a second bounded model pilot and separate deterministic gate conformance results, with limitations.
+
 ## Unreleased - Agent evaluation pilot
 
 - Add deterministic paired evaluation planning and scoring.

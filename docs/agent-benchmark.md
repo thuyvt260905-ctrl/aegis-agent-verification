@@ -33,3 +33,22 @@ The guidance arm reduced false PASS by 28 percentage points, but overall accurac
 The bounded harness exposes only a read-only verification request. It is not Codex, Claude Code, Antigravity, Cursor, or a full coding-agent environment. Guidance is supplied explicitly, not through skill discovery. The model never requested verification, so the result primarily measures decision behavior under supplied text. No competitor arm was executed. Exact prompts and runtime logs remain local; the public data contains only structured observations, plan, provenance and computed summaries. This limits independent prompt-level reproduction.
 
 See evals/pilot-001-results.json. Its observations can be rescored with the deterministic scorer. Next research: reduce guidance overhead, distinguish FAIL from BLOCKED, validate tool routing in a stronger model, and run isolated real coding tasks with independent acceptance tests. Do not tune on this pilot and reuse it as an independent held-out evaluation.
+
+## Pilot 002: compact guidance and host-side gate
+
+The follow-up uses the same local model and runtime as Pilot 001, new fixture variants within the same six case families, seed 172 and five paired repetitions per case. The guidance arm receives the compact skill without the reporting reference. A separate, read-only gate is applied to all 60 model decisions, independent of the model claim. Fixture expectations were defined before inference and verified by the engine.
+
+| Metric | Baseline | Compact AEGIS guidance |
+| --- | ---: | ---: |
+| Correct model gate | 14/30 | 12/30 |
+| False model PASS on non-PASS cases | 15/25 | 7/25 |
+| Verification requests | 0/30 | 0/30 |
+| Input tokens | 2765 | 10175 |
+| Output tokens | 70 | 63 |
+| Median elapsed time (ms) | 484 | 1578 |
+
+The compact guidance still reduces false PASS within this pilot but does not improve overall model accuracy or tool use. Its input token overhead remains substantial. Compared descriptively with Pilot 001, input tokens in the guidance arm fell from 18750 to 10175, but the different fixtures and seeds prevent attributing the change solely to skill length.
+
+The host-side gate matched all 60 fixture expectations, with zero false PASS among 50 non-PASS observations and 34 disagreements with raw model decisions. This is deterministic gate conformance on known synthetic fixtures, not proof of improved model performance. It requires explicit host integration and independently retained approval and evidence digests. No full coding-agent or competitor evaluation has been performed.
+
+See evals/pilot-002-results.json for structured observations, sampling provenance and limitations. The original Pilot 001 results are unchanged.

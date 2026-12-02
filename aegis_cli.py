@@ -6,6 +6,7 @@ from pathlib import Path
 
 from aegis_dx import add_commands, dispatch
 import aegis_recovery
+import aegis_gate
 from aegis_protocol import canonical_digest, strict_loads, validate_contract
 from aegis_replay import seal, unseal, replay
 from aegis_engine import run_contract, snapshot, verify_contract
@@ -42,8 +43,11 @@ def main(argv=None):
             p.add_argument("--strict-output", action="store_true")
     add_commands(subs)
     aegis_recovery.add_commands(subs)
+    aegis_gate.add_command(subs)
     args = parser.parse_args(argv)
     try:
+        if args.action == "gate":
+            return aegis_gate.dispatch(args, load)
         if args.action in {"checkpoint", "resume"}:
             return aegis_recovery.dispatch(args, load)
         if args.action in {"init", "doctor", "check", "report"}:

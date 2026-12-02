@@ -7,6 +7,7 @@ Use an explicitly supplied trusted local CLI path. Never guess executable paths 
     python CLI digest --contract CONTRACT
     python CLI fingerprint --root TARGET --contract CONTRACT
     python CLI run --root TARGET --contract CONTRACT --approved-digest APPROVED --seal
+    python CLI gate --root TARGET --contract CONTRACT --approved-digest APPROVED --evidence EVIDENCE --expected-digest SAVED
     python CLI verify --root TARGET --contract CONTRACT --approved-digest APPROVED --evidence EVIDENCE --expected-digest SAVED
     python CLI replay --root TARGET --contract CONTRACT --approved-digest APPROVED --evidence EVIDENCE --expected-digest SAVED --strict-output
 

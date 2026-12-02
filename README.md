@@ -89,7 +89,11 @@ Export a self-contained HTML verification snapshot with report --format html --o
 
 ## Agent evaluation
 
-The paired evaluation scorer and [benchmark protocol](docs/agent-benchmark.md) separate behavioral measurements from engine regression tests. The first local model pilot reduced false completion decisions but also reduced overall accuracy and increased token use. See the benchmark report for both findings. No full coding-agent effectiveness claim is made.
+The paired evaluation scorer and [benchmark protocol](docs/agent-benchmark.md) separate behavioral measurements from engine regression tests. Two local model pilots reduced false completion decisions but also reduced overall accuracy and increased token use. A separate deterministic host-side gate matched the synthetic fixture expectations; it does not demonstrate model improvement. See the benchmark report for both findings. No full coding-agent effectiveness claim is made.
+
+## Host-side completion gate
+
+An integrating host can use the read-only gate command to evaluate current sealed evidence before accepting completion. A model claim is diagnostic only. See [completion gate](docs/completion-gate.md). This is opt-in integration, not automatic interception of agent actions.
 
 ## Verification status
 
