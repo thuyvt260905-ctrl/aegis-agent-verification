@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ("aegis_protocol.py","aegis_engine.py","aegis_cli.py","aegis_process.py","aegis_replay.py","aegis_dx.py","aegis_recovery.py")
+MODULES = ("aegis_protocol.py","aegis_engine.py","aegis_cli.py","aegis_process.py","aegis_replay.py","aegis_dx.py","aegis_recovery.py","aegis_dashboard.py")
 FILES = (*MODULES,"schemas/contract-v1.schema.json","schemas/receipt-v1.schema.json","LICENSE")
 
 def build(target):

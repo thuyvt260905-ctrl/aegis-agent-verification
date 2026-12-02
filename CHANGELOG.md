@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Evidence dashboard
+
+- Export a current verification snapshot as standalone HTML with optional historical baseline and checkpoint summary.
+- Keep output outside the source worktree and refuse overwrite.
+- Preserve explicit digest verification and omit command arguments, raw output and handoff note content.
+
 ## 0.1.0-alpha.1 - Unreleased
 
 - Reproducible portable CLI builds with explicit license inclusion and version reporting.

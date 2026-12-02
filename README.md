@@ -83,12 +83,15 @@ See [suite guide](docs/skills-suite.md). Recovery uses explicit checkpoint and r
 
 Capture structured handoffs with checkpoint and revalidate with resume. The commands do not run project checks or transfer authorization. See [context recovery](docs/context-recovery.md) for the workflow and trust boundaries.
 
+## Offline evidence dashboard
+
+Export a self-contained HTML verification snapshot with report --format html --output REPORT.html. Optional historical baseline and checkpoint summaries are supported. No server or browser scripts are required. See [dashboard guide](docs/evidence-dashboard.md).
+
 ## Verification status
 
 | Area | Status |
 | --- | --- |
-| Windows Python 3.11, 3.12, 3.14 | See revision-specific release evidence; 3.13 not yet tested |
-| Linux/macOS | Pending hosted CI |
+| Windows/Linux/macOS Python 3.11-3.14 | 12/12 hosted jobs passed for revision acb3358; later revisions require their own CI evidence |
 | Agent model effectiveness | Not measured |
 | Independent security audit | Not completed |
 

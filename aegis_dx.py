@@ -162,7 +162,7 @@ def add_commands(subs):
     for action in ("init","doctor","check","report"):
         p=subs.add_parser(action)
         p.add_argument("--root",default=".")
-        p.add_argument("--format",choices=("text","json"),default="text")
+        p.add_argument("--format",choices=("text","json","html") if action=="report" else ("text","json"),default="text")
         if action=="init":
             p.add_argument("--task-id",default="project-verification")
             p.add_argument("--scope",action="append")
@@ -173,6 +173,8 @@ def add_commands(subs):
         if action=="report":
             p.add_argument("--evidence",required=True)
             p.add_argument("--expected-digest",required=True)
+            for name in ("output","baseline-evidence","baseline-digest","baseline-source","checkpoint","checkpoint-digest"):
+                p.add_argument("--"+name)
 
 def dispatch(args, load):
     root=repo_root(args.root)
@@ -197,6 +199,11 @@ def dispatch(args, load):
     if args.action=="report":
         if approved!=digest:
             raise ValueError("explicit original approved digest required")
+        if args.format=="html":
+            from aegis_dashboard import dispatch_html
+            return dispatch_html(args,load,root,contract,approved)
+        if any(getattr(args,k) is not None for k in ("output","baseline_evidence","baseline_digest","baseline_source","checkpoint","checkpoint_digest")):
+            raise ValueError("dashboard options require HTML format")
         bundle=unseal(load(args.evidence),args.expected_digest)
         result=verify_contract(root,contract,approved,bundle["receipts"])
         show(result,args.format)
