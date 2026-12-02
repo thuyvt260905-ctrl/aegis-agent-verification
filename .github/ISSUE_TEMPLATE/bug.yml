@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible problem with AEGIS
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Use a synthetic reproduction. Never include credentials, private source, personal prompts, or raw logs containing sensitive data."
+  - type: input
+    id: version
+    attributes:
+      label: AEGIS version or full commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, Python and Git versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include reviewed commands and synthetic fixtures only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true

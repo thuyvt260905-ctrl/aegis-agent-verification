@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" role="img" aria-labelledby="title desc">
+<title id="title">AEGIS</title><desc id="desc">Evidence-driven verification for AI coding agents.</desc>
+<rect width="1120" height="320" rx="24" fill="#111525"/>
+<path d="M0 0H1120V8H0Z" fill="#9075EB"/>
+<g transform="translate(76 70)">
+<path d="M92 0 176 35V88C176 135 142 166 92 192 42 166 8 135 8 88V35Z" fill="none" stroke="#9075EB" stroke-width="7"/>
+<path d="M45 127 91 42 136 127M65 98H117" stroke="#F3F5FA" stroke-width="12" stroke-linejoin="round" fill="none"/>
+<path d="m115 146 17 17 32-36" stroke="#C4F35A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="310" y="130" font-weight="700" font-size="88" letter-spacing="12" fill="#F3F5FA">AEGIS</text>
+<text x="314" y="185" font-size="27" fill="#BBC4D7">The verification layer for AI coding agents.</text>
+<text x="314" y="238" font-family="monospace" font-size="23" fill="#C4F35A">NO PROOF. NO PASS.</text>
+</g>
+<path d="M314 269H1039" stroke="#30394B"/>
+</svg>

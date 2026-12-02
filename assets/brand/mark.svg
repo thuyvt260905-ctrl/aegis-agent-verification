@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="AEGIS mark">
+<rect width="200" height="200" rx="30" fill="#111525"/>
+<path d="M100 18 174 48V91C174 130 145 158 100 182 55 158 26 130 26 91V48Z" fill="none" stroke="#9075EB" stroke-width="6"/>
+<path d="m58 123 42-78 41 78M76 97h48" fill="none" stroke="#F3F5FA" stroke-width="10" stroke-linejoin="round"/>
+<path d="m120 141 13 13 25-29" fill="none" stroke="#C4F35A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

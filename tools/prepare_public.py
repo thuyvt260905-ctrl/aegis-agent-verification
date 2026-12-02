@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 # Explicit allowlist: no internal checkpoints, local reports, raw logs or binaries.
 PUBLIC_FILES=(
-    "README.md","LICENSE","SECURITY.md","CONTRIBUTING.md","CHANGELOG.md",".gitignore",".gitattributes",".github/workflows/ci.yml",".github/workflows/trusted-ci.yml",".github/workflows/package-ci.yml","pyproject.toml","MANIFEST.in",
+    "README.md","LICENSE","CODE_OF_CONDUCT.md","assets/brand/aegis.svg","assets/brand/mark.svg","assets/demo/verification.svg","docs/brand.md","docs/README.md",".github/ISSUE_TEMPLATE/bug.yml",".github/ISSUE_TEMPLATE/feature.yml",".github/PULL_REQUEST_TEMPLATE.md","SECURITY.md","CONTRIBUTING.md","CHANGELOG.md",".gitignore",".gitattributes",".github/workflows/ci.yml",".github/workflows/trusted-ci.yml",".github/workflows/package-ci.yml","pyproject.toml","MANIFEST.in",
     "aegis_protocol.py","aegis_engine.py","aegis_process.py","aegis_replay.py","aegis_cli.py","aegis_dx.py","aegis_recovery.py","aegis_dashboard.py","aegis_gate.py",
     "schemas/__init__.py","schemas/contract-v1.schema.json","schemas/receipt-v1.schema.json","examples/contract.json",
     "skills/aegis-verification/SKILL.md","skills/aegis-verification/references/cli.md",

@@ -1,137 +1,96 @@
-# AEGIS — Agent Verification
+<p align="center">
+  <img src="assets/brand/aegis.svg" alt="AEGIS — The verification layer for AI coding agents" width="100%">
+</p>
 
-**No proof. No pass.**
+<p align="center">
+  <a href="https://github.com/thuyvt260905-ctrl/aegis-agent-verification/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/thuyvt260905-ctrl/aegis-agent-verification/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB">
+  <a href="https://github.com/thuyvt260905-ctrl/aegis-agent-verification/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/thuyvt260905-ctrl/aegis-agent-verification?include_prereleases"></a>
+</p>
 
-A local, evidence-driven verification toolkit for AI-assisted software engineering. AEGIS connects an approved acceptance contract to current source fingerprints, check receipts, and reproducible re-execution.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#agent-skills">Agent Skills</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="https://github.com/thuyvt260905-ctrl/aegis-agent-verification/releases">Releases</a>
+</p>
 
-> Experimental alpha candidate (v0.1.0-alpha.1). See the release evidence for the tested revision and environments. AEGIS is not a sandbox or a cryptographic attestation service.
+## Stop trusting completion claims.
 
-## Why AEGIS?
+AEGIS is an open-source verification layer for AI-assisted software engineering. It ties approved acceptance criteria to current source fingerprints and actual check receipts, so stale or missing evidence cannot silently become a passing verification decision.
 
-A successful build is not necessarily completion of a task. Evidence may be missing, stale, or unrelated to the current code. AEGIS makes these conditions explicit:
+**PASS** means required evidence is current and passing. **FAIL** means a current required check failed. **BLOCKED** means proof is missing, invalid or stale, subject to failure precedence.
 
-- Define acceptance criteria and the exact commands that cover them.
-- Fingerprint tracked and scoped non-ignored untracked source files, including dirty changes.
-- Execute approved checks and collect structured receipts.
-- Re-evaluate evidence against the current source and contract.
-- Replay checks; optionally require identical output digests.
+## See it in action
 
-The gate returns **PASS**, **FAIL**, or **BLOCKED**, never a blanket guarantee of correctness.
+![Captured synthetic demo: initial PASS, replay PASS, after source change BLOCKED](assets/demo/verification.svg)
+
+The demo runs real checks against a temporary synthetic Git project. It is not a coding-agent benchmark.
 
 ## Quick start
 
-Requirements: Python 3.11+ and Git. No third-party runtime Python packages.
+Python 3.11+ and Git are required. No third-party runtime Python dependencies.
 
-From a trusted checkout, run the self-contained synthetic demo:
+    git clone https://github.com/thuyvt260905-ctrl/aegis-agent-verification.git
+    cd aegis-agent-verification
+    python tools/demo.py
 
-```sh
-python tools/demo.py
-```
-
-The demo creates a temporary Git fixture, verifies a passing check, changes the source, and verifies that the previous evidence is blocked.
-
-For your own project, review examples/contract.json and docs/runner.md. Use only trusted commands and obtain explicit approval of the exact contract and scope before running checks.
-
-```sh
-python aegis_cli.py digest --contract CONTRACT.json
-python aegis_cli.py run --root TARGET --contract CONTRACT.json --approved-digest APPROVED --seal
-python aegis_cli.py verify --root TARGET --contract CONTRACT.json --approved-digest APPROVED --evidence EVIDENCE.json --expected-digest SAVED
-python aegis_cli.py replay --root TARGET --contract CONTRACT.json --approved-digest APPROVED --evidence EVIDENCE.json --expected-digest SAVED
-```
-
-Persist run JSON to UTF-8 outside the source scope; store the expected digest separately. The digest itself does not grant approval.
-
-## Simplified workflow
+In a reviewed target project:
 
     python aegis_cli.py doctor --root TARGET
     python aegis_cli.py init --root TARGET --dry-run
     python aegis_cli.py init --root TARGET
     python aegis_cli.py check --root TARGET --approved-digest APPROVED
 
-See [developer workflow](docs/developer-experience.md) for explicit approval, current-source reporting and discovery limitations.
+Review the proposed contract and its exact commands before approving its digest. Store trusted evidence digests separately. See the [developer workflow](docs/developer-experience.md) for the full lifecycle.
 
-## Portable CLI
+For an installable Python wheel or portable archive, see [distribution](docs/distribution.md) and [releases](https://github.com/thuyvt260905-ctrl/aegis-agent-verification/releases). PyPI publication is not enabled.
 
-    python tools/build_zipapp.py
-    python dist/aegis.pyz --version
-    python dist/aegis.pyz --help
+## Agent Skills
 
-Build from a reviewed checkout or use a separately verified release archive. The archive contains the runtime and license; skill installation is separate. See [alpha release scope](docs/alpha-readiness.md).
+Install from a reviewed GitHub revision using the external skills CLI. Replace REVIEWED_SHA with the full reviewed commit.
 
-## Agent skill
+    npx skills@1.10.0 add thuyvt260905-ctrl/aegis-agent-verification@REVIEWED_SHA --list
+    npx skills@1.10.0 add thuyvt260905-ctrl/aegis-agent-verification@REVIEWED_SHA --skill aegis-verification
 
-The portable skill is in skills/aegis-verification. Build and install from a reviewed checkout:
-
-```sh
-python tools/build_zipapp.py
-python tools/install_skill.py --project TARGET --agent all --dry-run
-python tools/install_skill.py --project TARGET --agent all
-```
-
-Project layouts for Codex, Antigravity, Claude Code and Cursor have passed installation and installed-CLI fixtures on Windows. Actual agent discovery and behavioral effectiveness have not yet been established. No global agent settings are changed. Use the separate reviewed CLI path with the documentation-only skill. The optional bundled CLI layout is a development feature and is not approved for public distribution.
-
-## Agent Skills Suite (experimental)
-
-Six focused documentation-only workflows share the same local CLI: contract, baseline, verification, regression, recovery and release. Install the entire suite with the command below after reviewing a dry run. The default remains verification only.
-
-    python tools/install_skill.py --project TARGET --agent all --skill all --dry-run
-    python tools/install_skill.py --project TARGET --agent all --skill all
-
-See [suite guide](docs/skills-suite.md). Recovery uses explicit checkpoint and resume CLI commands; release remains an advisory workflow. Actual agent behavior remains unmeasured.
-
-## Context recovery
-
-Capture structured handoffs with checkpoint and revalidate with resume. The commands do not run project checks or transfer authorization. See [context recovery](docs/context-recovery.md) for the workflow and trust boundaries.
-
-## Offline evidence dashboard
-
-Export a self-contained HTML verification snapshot with report --format html --output REPORT.html. Optional historical baseline and checkpoint summaries are supported. No server or browser scripts are required. See [dashboard guide](docs/evidence-dashboard.md).
-
-## Agent evaluation
-
-The paired evaluation scorer and [benchmark protocol](docs/agent-benchmark.md) separate behavioral measurements from engine regression tests. Two local model pilots reduced false completion decisions but also reduced overall accuracy and increased token use. A separate deterministic host-side gate matched the synthetic fixture expectations; it does not demonstrate model improvement. See the benchmark report for both findings. No full coding-agent effectiveness claim is made.
-
-## Host-side completion gate
-
-An integrating host can use the read-only gate command to evaluate current sealed evidence before accepting completion. A model claim is diagnostic only. See [completion gate](docs/completion-gate.md). This is opt-in integration, not automatic interception of agent actions.
-
-## Trusted CI build evidence (experimental)
-
-A dedicated hosted workflow creates an attested manifest binding test results and the portable CLI digest to a reviewed source revision. The separate verifier requires GitHub CLI and explicit trust policy. See [trusted CI evidence](docs/trusted-ci-evidence.md). This is not an attestation of arbitrary local task receipts.
-
-## Python distribution (candidate)
-
-Build and inspect an installable wheel and source distribution from the reviewed source. The CLI exposes aegis-verify as well as aegis; the Python distribution has no runtime dependencies. PyPI publication is pending. See [distribution guide](docs/distribution.md) for offline installation and pinned Agent Skills discovery.
-
-## Release readiness
-
-The read-only [release gate](docs/release-readiness.md) checks revision-specific CI and attested Python distributions. A passing machine gate is not publication approval or a stable-release decision.
-
-## Verification status
-
-| Area | Status |
+| Skill | Purpose |
 | --- | --- |
-| Windows/Linux/macOS Python 3.11-3.14 | 12/12 hosted jobs passed for revision acb3358; later revisions require their own CI evidence |
-| Agent model effectiveness | Narrow local decision pilot completed; full coding-agent benchmark pending |
-| Independent security audit | Not completed |
+| [contract](skills/aegis-contract/SKILL.md) | Define acceptance criteria |
+| [baseline](skills/aegis-baseline/SKILL.md) | Record pre-change evidence |
+| [verification](skills/aegis-verification/SKILL.md) | Verify completion |
+| [regression](skills/aegis-regression/SKILL.md) | Compare outcomes |
+| [recovery](skills/aegis-recovery/SKILL.md) | Resume with validated context |
+| [release](skills/aegis-release/SKILL.md) | Review release readiness |
 
-Synthetic engine measurements and methodology are in docs/engine-benchmark.json. They are not model benchmarks or evidence of superiority to another tool.
+The skills are documentation-only; use a separately reviewed CLI. Project-scoped layouts support Codex, Claude Code, Cursor and Antigravity. Installation support is not a claim of real agent behavior or automatic enforcement. See the [skills guide](docs/skills-suite.md).
 
-## Security and limits
+## How it works
 
-Commands execute with caller privileges. Source scope is not a sandbox. The local receipt store and digest are not trusted attestations; a caller who controls all evidence may forge a receipt. Replay is re-execution, not an independent security principal. Keep approval and trusted execution separate, include relevant configuration in scope, and review the threat model in docs/security-review.md. Never submit credentials or private code in issues.
-
-## Development
-
-```sh
-python -m unittest discover -s tests -v
-python tools/validate_skill.py
-python tools/build_zipapp.py
-python tools/benchmark_engine.py --samples 3 --output benchmark.json
+```text
+Approved contract
+       |
+Current source fingerprint
+       |
+Execute approved checks
+       |
+Sealed receipts + independent expected digest
+       |
+Re-evaluate current evidence -> PASS / FAIL / BLOCKED
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
+An integrating host can use the [completion gate](docs/completion-gate.md) before accepting completion. Export [offline HTML reports](docs/evidence-dashboard.md), [recover context](docs/context-recovery.md), or verify [CI build provenance](docs/trusted-ci-evidence.md).
 
-## License
+## Evidence and limitations
 
-Apache-2.0. See [LICENSE](LICENSE).
+AEGIS is an experimental alpha. Commands run with caller privileges; it is not a sandbox. Local receipts remain forgeable by a principal controlling all evidence. Trusted CI attestations cover reviewed build artifacts, not arbitrary local receipts.
+
+Two local model pilots reduced false PASS decisions but also reduced model accuracy and increased token use. A deterministic gate matched synthetic fixture expectations. Full coding-agent effectiveness and independent security audit remain unestablished.
+
+Read the [benchmark report](docs/agent-benchmark.md), [security review](docs/security-review.md), and revision-specific CI evidence before adopting the tool.
+
+## Contributing
+
+See [documentation](docs/README.md), [contributing](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [security policy](SECURITY.md).
+
+Apache-2.0. [License](LICENSE).
