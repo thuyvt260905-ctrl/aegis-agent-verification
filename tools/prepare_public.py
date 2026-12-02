@@ -19,7 +19,9 @@ PUBLIC_FILES=(
     "tools/build_zipapp.py","tools/demo.py","tools/install_skill.py","tools/validate_skill.py","tools/benchmark_engine.py","tools/prepare_public.py",
     "docs/protocol-v1.md","docs/runner.md","docs/verification.md","docs/agent-compatibility.md",
     "docs/security-review.md","docs/comparison.md","docs/release-policy.md","docs/engine-benchmark.json","docs/developer-experience.md","docs/alpha-readiness.md",
-    "evals/agent-cases.json"
+    "evals/agent-cases.json","tests/test_suite.py","docs/skills-suite.md",
+    "skills/aegis-contract/SKILL.md","skills/aegis-baseline/SKILL.md",
+    "skills/aegis-regression/SKILL.md","skills/aegis-recovery/SKILL.md","skills/aegis-release/SKILL.md"
 )
 RULES={
     "private-address":re.compile(r"(?i)[A-Z]:[/\\](?:Users|UTB-[A-Za-z]+)[/\\]"),

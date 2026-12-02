@@ -34,4 +34,12 @@ def validate(path):
     return {"name":name,"lines":len(lines),"references":len(links),"status":"PASS"}
 
 if __name__=="__main__":
-    print(json.dumps(validate(ROOT/"skills/aegis-verification"),indent=2))
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--all",action="store_true")
+    args=parser.parse_args()
+    if args.all:
+        from install_skill import SKILLS
+        print(json.dumps([validate(ROOT/"skills"/name) for name in sorted(SKILLS)],indent=2))
+    else:
+        print(json.dumps(validate(ROOT/"skills/aegis-verification"),indent=2))

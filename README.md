@@ -70,6 +70,15 @@ python tools/install_skill.py --project TARGET --agent all
 
 Project layouts for Codex, Antigravity, Claude Code and Cursor have passed installation and installed-CLI fixtures on Windows. Actual agent discovery and behavioral effectiveness have not yet been established. No global agent settings are changed. Use the separate reviewed CLI path with the documentation-only skill. The optional bundled CLI layout is a development feature and is not approved for public distribution.
 
+## Agent Skills Suite (experimental)
+
+Six focused documentation-only workflows share the same local CLI: contract, baseline, verification, regression, recovery and release. Install the entire suite with the command below after reviewing a dry run. The default remains verification only.
+
+    python tools/install_skill.py --project TARGET --agent all --skill all --dry-run
+    python tools/install_skill.py --project TARGET --agent all --skill all
+
+See [suite guide](docs/skills-suite.md). Recovery and release are documented workflows, not automated release or checkpoint engines. Actual agent behavior remains unmeasured.
+
 ## Verification status
 
 | Area | Status |

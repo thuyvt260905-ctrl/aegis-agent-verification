@@ -13,6 +13,7 @@ NAME = "aegis-verification"
 TARGETS = {"codex":".agents/skills","antigravity":".agents/skills",
            "claude":".claude/skills","cursor":".cursor/skills"}
 FILES = ("SKILL.md","references/cli.md","references/reporting.md","assets/contract.json")
+SKILLS = {NAME: FILES, **{name: ("SKILL.md",) for name in ("aegis-contract","aegis-baseline","aegis-regression","aegis-recovery","aegis-release")}}
 OPTIONAL = ("assets/aegis.pyz","assets/aegis.pyz.sha256")
 
 def safe_component(path):
@@ -44,9 +45,10 @@ def destination(root, relative):
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def payload(stage, bundle):
-    source=ROOT/"skills"/NAME
-    for name in FILES:
+def payload(stage, bundle, skill=NAME):
+    source=ROOT/"skills"/skill
+    safe_component(source)
+    for name in SKILLS[skill]:
         src=source/name
         safe_component(src)
         dest=stage/name
@@ -72,17 +74,26 @@ def matches(stage, dest):
     expected=sorted(p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file())
     return sorted(paths)==expected and all(sha(stage/p)==sha(dest/p) for p in expected)
 
-def install(project, agents, bundle=False, dry_run=False):
+def install(project, agents, bundle=False, dry_run=False, skills=None):
     root=project_root(project)
     if not agents or set(agents)-TARGETS.keys():
         raise ValueError("unknown or empty agent selection")
-    rels=sorted({TARGETS[a]+"/"+NAME for a in agents})
+    selected=[NAME] if skills is None else sorted(set(skills))
+    if not selected or set(selected)-SKILLS.keys():
+        raise ValueError("unknown or empty skill selection")
+    if bundle and selected != [NAME]:
+        raise ValueError("experimental CLI bundling supports verification skill only")
+    rels=sorted({TARGETS[a]+"/"+skill for a in agents for skill in selected})
     result=[]
     with tempfile.TemporaryDirectory() as tmp:
-        stage=Path(tmp)/NAME
-        stage.mkdir()
-        payload(stage,bundle)
+        stages={}
+        for skill in selected:
+            stage=Path(tmp)/skill
+            stage.mkdir()
+            payload(stage,bundle,skill)
+            stages[skill]=stage
         for rel in rels:
+            stage=stages[rel.rsplit("/",1)[1]]
             dest=destination(root,rel)
             if dest.exists():
                 if not matches(stage,dest):
@@ -93,6 +104,7 @@ def install(project, agents, bundle=False, dry_run=False):
         if not dry_run:
             for item in result:
                 if item["status"]=="installed":
+                    stage=stages[item["path"].rsplit("/",1)[1]]
                     dest=destination(root,item["path"])
                     dest.parent.mkdir(parents=True,exist_ok=True)
                     dest.mkdir(exist_ok=False)
@@ -108,17 +120,18 @@ def install(project, agents, bundle=False, dry_run=False):
                     except Exception:
                         # Preserve partial files for diagnosis; never delete existing user files.
                         raise
-    return {"agents":sorted(set(agents)),"bundle_cli":bundle,"dry_run":dry_run,"destinations":result}
+    return {"agents":sorted(set(agents)),"skills":selected,"bundle_cli":bundle,"dry_run":dry_run,"destinations":result}
 
 def main(argv=None):
     p=argparse.ArgumentParser()
     p.add_argument("--project",required=True)
     p.add_argument("--agent",action="append",choices=sorted(TARGETS)+["all"],required=True)
+    p.add_argument("--skill",action="append",choices=sorted(SKILLS)+["all"],help="Select skills; defaults to verification")
     p.add_argument("--bundle-cli",action="store_true",help="Experimental local development only; not approved for distribution")
     p.add_argument("--dry-run",action="store_true")
     a=p.parse_args(argv)
     try:
-        print(json.dumps(install(a.project,list(TARGETS) if "all" in a.agent else a.agent,a.bundle_cli,a.dry_run),indent=2))
+        print(json.dumps(install(a.project,list(TARGETS) if "all" in a.agent else a.agent,a.bundle_cli,a.dry_run, list(SKILLS) if a.skill and "all" in a.skill else a.skill),indent=2))
         return 0
     except (ValueError,OSError) as e:
         print(json.dumps({"status":"BLOCKED","reason":str(e)}))
