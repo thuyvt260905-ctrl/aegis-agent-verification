@@ -92,3 +92,35 @@ class SecurityTests(unittest.TestCase):
         self.contract["checks"][0]["argv"]=["python","-c","from pathlib import Path; Path('marker').touch()"]
         with self.assertRaises(ValueError): run_contract(self.root,self.contract,self.approved)
         self.assertFalse((self.root/"marker").exists())
+
+    def test_source_mutation_stops_following_checks(self):
+        self.source.write_text("from pathlib import Path; Path('src/changed.txt').write_text('changed')",encoding="utf-8")
+        self.contract["checks"].append({"id":"second","argv":["python","-c","from pathlib import Path; Path('marker').touch()"],"cwd":".","timeout_seconds":5})
+        self.contract["criteria"][0]["required_checks"].append("second")
+        result=run_contract(self.root,self.contract,canonical_digest(self.contract))
+        self.assertEqual(result["report"]["status"],"BLOCKED")
+        self.assertEqual(len(result["receipts"]),1)
+        self.assertFalse((self.root/"marker").exists())
+        self.assertIn("source drift during run; fresh verification required",result["report"]["reasons"])
+
+    def test_stable_source_executes_all_checks(self):
+        self.source.write_text("print('ok')",encoding="utf-8")
+        self.contract["checks"].append({"id":"second","argv":["python","-c","print('second')"],"cwd":".","timeout_seconds":5})
+        self.contract["criteria"][0]["required_checks"].append("second")
+        result=run_contract(self.root,self.contract,canonical_digest(self.contract))
+        self.assertEqual(result["report"]["status"],"PASS")
+        self.assertEqual(len(result["receipts"]),2)
+
+    def test_depth_bound_and_quoted_brackets(self):
+        from aegis_protocol import MAX_JSON_DEPTH
+        self.assertEqual(strict_loads(json.dumps({"text": "["*3000 + '\\"'}))["text"], "["*3000 + '\\"')
+        strict_loads("[" * MAX_JSON_DEPTH + "0" + "]" * MAX_JSON_DEPTH)
+        with self.assertRaisesRegex(ValueError, "depth limit"):
+            strict_loads("[" * (MAX_JSON_DEPTH+1) + "0" + "]" * (MAX_JSON_DEPTH+1))
+
+    def test_env_access_does_not_enumerate(self):
+        from aegis_process import clean_env
+        with patch("aegis_process.os.getenv", side_effect=lambda k: "safe" if k=="PATH" else None) as lookup:
+            result=clean_env()
+        self.assertEqual(result,{"PATH":"safe","PYTHONDONTWRITEBYTECODE":"1"})
+        self.assertNotIn("AEGIS_FIXTURE_SECRET",[c.args[0] for c in lookup.call_args_list])

@@ -4,7 +4,7 @@
 
 A local, evidence-driven verification toolkit for AI-assisted software engineering. AEGIS connects an approved acceptance contract to current source fingerprints, check receipts, and reproducible re-execution.
 
-> Release candidate (v0.1.0-rc.1). Windows fixtures have been tested; see the verification status below. AEGIS is not a sandbox or a cryptographic attestation service.
+> Release candidate (v0.1.0-rc.2). Windows fixture validation is in progress for this candidate; see the verification status below. AEGIS is not a sandbox or a cryptographic attestation service.
 
 ## Why AEGIS?
 
@@ -47,17 +47,17 @@ The portable skill is in skills/aegis-verification. Build and install from a rev
 
 ```sh
 python tools/build_zipapp.py
-python tools/install_skill.py --project TARGET --agent all --bundle-cli --dry-run
-python tools/install_skill.py --project TARGET --agent all --bundle-cli
+python tools/install_skill.py --project TARGET --agent all --dry-run
+python tools/install_skill.py --project TARGET --agent all
 ```
 
-Project layouts for Codex, Antigravity, Claude Code and Cursor have passed installation and installed-CLI fixtures on Windows. Actual agent discovery and behavioral effectiveness have not yet been established. No global agent settings are changed.
+Project layouts for Codex, Antigravity, Claude Code and Cursor have passed installation and installed-CLI fixtures on Windows. Actual agent discovery and behavioral effectiveness have not yet been established. No global agent settings are changed. Use the separate reviewed CLI path with the documentation-only skill. The optional bundled CLI layout is a development feature and is not approved for public distribution.
 
 ## Verification status
 
 | Area | Status |
 | --- | --- |
-| Windows Python 3.11 | Local fixture validation |
+| Windows Python 3.11-3.14 | Local fixture validation; see release evidence |
 | Linux/macOS | Pending hosted CI |
 | Agent model effectiveness | Not measured |
 | Independent security audit | Not completed |

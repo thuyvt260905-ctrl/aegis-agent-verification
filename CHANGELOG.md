@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-rc.2 - Unreleased
+
+- Stop scheduling checks after detected source drift.
+- Enforce a stable JSON nesting limit across interpreters.
+- Read only named environment variables.
+- Separate documentation-only skill installation from experimental executable bundling.
+
 ## 0.1.0-rc.1 — Unreleased
 
 - Acceptance contract and check receipt schemas.

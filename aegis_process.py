@@ -11,7 +11,11 @@ ENV_KEYS = {"PATH","SYSTEMROOT","WINDIR","SYSTEMDRIVE","COMSPEC","PATHEXT","TEMP
             "APPDATA","LOCALAPPDATA","PROGRAMDATA","PROGRAMFILES","PROGRAMFILES(X86)"}
 
 def clean_env():
-    result = {k:v for k,v in os.environ.items() if k.upper() in ENV_KEYS}
+    result = {}
+    for key in sorted(ENV_KEYS):
+        value = os.getenv(key)
+        if value is not None:
+            result[key] = value
     result["PYTHONDONTWRITEBYTECODE"] = "1"
     return result
 

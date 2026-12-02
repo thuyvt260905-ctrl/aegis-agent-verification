@@ -8,7 +8,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SCHEMAS = {name: json.loads(pkgutil.get_data(__name__, "schemas/" + name + "-v1.schema.json").decode("utf-8")) for name in ("contract", "receipt")}
 
+MAX_JSON_DEPTH = 64
+
+def enforce_json_depth(value):
+    """Bound structural nesting before parsing; ignore brackets inside strings."""
+    if not isinstance(value, str):
+        raise ValueError("JSON input must be text")
+    depth = 0
+    in_string = False
+    escaped = False
+    for char in value:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+        elif char == '"':
+            in_string = True
+        elif char in "[{":
+            depth += 1
+            if depth > MAX_JSON_DEPTH:
+                raise ValueError("JSON nesting exceeds depth limit")
+        elif char in "]}":
+            depth -= 1
+    # Syntax and mismatched delimiters are checked by the JSON decoder.
+
 def strict_loads(value):
+    enforce_json_depth(value)
     def pairs(items):
         result = {}
         for key, val in items:

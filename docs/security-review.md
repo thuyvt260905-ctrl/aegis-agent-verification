@@ -11,3 +11,6 @@ Scope: protocol, local execution, evidence replay, installer and release prepara
 
 ## Release gates
 Require independent reviewer, external skills-ref validation, Gitleaks and SkillSpector scanning, license/attribution review, pinned CI actions, Linux/macOS tests and actual agent invocation before claiming compatibility. Do not describe local digest checks as signatures or prompt-injection immunity.
+
+## R01 stabilization
+JSON input is limited to 64 structural levels independently of interpreter recursion limits. Environment construction reads only named allowlisted variables. The runner remains a trusted local executable, not a sandbox. The portable skill documentation and the separately distributed CLI have different audit surfaces. Do not install a bundled executable skill in production until the bundle has completed its own security review.

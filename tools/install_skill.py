@@ -114,7 +114,7 @@ def main(argv=None):
     p=argparse.ArgumentParser()
     p.add_argument("--project",required=True)
     p.add_argument("--agent",action="append",choices=sorted(TARGETS)+["all"],required=True)
-    p.add_argument("--bundle-cli",action="store_true")
+    p.add_argument("--bundle-cli",action="store_true",help="Experimental local development only; not approved for distribution")
     p.add_argument("--dry-run",action="store_true")
     a=p.parse_args(argv)
     try:

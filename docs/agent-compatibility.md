@@ -11,9 +11,9 @@ Project paths: Codex and Antigravity share .agents/skills; Claude Code uses .cla
 
     python tools/validate_skill.py
     python tools/build_zipapp.py
-    python tools/install_skill.py --project TARGET --agent all --bundle-cli --dry-run
-    python tools/install_skill.py --project TARGET --agent all --bundle-cli
+    python tools/install_skill.py --project TARGET --agent all --dry-run
+    python tools/install_skill.py --project TARGET --agent all
 
-Omit --bundle-cli for documentation-only installation. Use a trusted reviewed copy of the CLI; bundled checksums are not authentication. The installer is intentionally local and offline. No remote publishing or agent API calls.
+Use documentation-only installation for distribution. The optional --bundle-cli mode is for local development and remains outside the approved release surface. Use a trusted reviewed copy of the CLI; bundled checksums are not authentication. The installer is intentionally local and offline. No remote publishing or agent API calls.
 
 Compatibility levels: documented layout, validated installation, CLI integration, actual agent discovery/invocation, and observed behavioral acceptance are separate. Do not infer the latter two from the former. No model-specific tool permissions or custom frontmatter are required. The built-in validator covers the subset used here; official skills-ref validation remains a release gate. See evals/agent-cases.json for manual evaluation scenarios.

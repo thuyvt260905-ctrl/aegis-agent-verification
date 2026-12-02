@@ -163,8 +163,12 @@ def resolve_command(argv):
         raise ValueError("resolved executable is unsupported")
     return [str(resolved), *argv[1:]]
 
-def execute_check(root, contract, check, approved_digest):
+def execute_check(root, contract, check, approved_digest, expected_source=None):
     before = snapshot(root, contract)
+    if expected_source is not None and before != expected_source:
+        return {"version":"1.0", "check_id":check["id"], "contract_digest":approved_digest,
+                "source_before":before, "source_after":before, "status":"skipped", "exit_code":None,
+                "duration_ms":0, "output_digest":hashlib.sha256(b"").hexdigest()}
     start = time.monotonic()
     try:
         cwd = safe_path(root, check["cwd"])
@@ -187,9 +191,27 @@ def assert_approved(contract, approved_digest):
 def run_contract(root, contract, approved_digest):
     assert_approved(contract, approved_digest)
     root = repo_root(root)
-    snapshot(root, contract)
-    receipts = [execute_check(root, contract, check, approved_digest) for check in contract["checks"]]
-    return {"receipts": receipts, "report": evaluate(contract, receipts, snapshot(root, contract), approved_digest)}
+    baseline = snapshot(root, contract)
+    receipts = []
+    # Stop before executing further approved checks if the source drifts.
+    # The contract approves commands, not arbitrary source changes mid-run.
+    drift = False
+    for check in contract["checks"]:
+        if snapshot(root, contract) != baseline:
+            drift = True
+            break
+        receipt = execute_check(root, contract, check, approved_digest, baseline)
+        receipts.append(receipt)
+        if receipt["source_before"] != baseline or receipt["source_after"] != baseline:
+            drift = True
+            break
+    current = snapshot(root, contract)
+    report = evaluate(contract, receipts, current, approved_digest)
+    if drift or current != baseline:
+        if report["status"] == "PASS":
+            report["status"] = "BLOCKED"
+        report["reasons"].append("source drift during run; fresh verification required")
+    return {"receipts": receipts, "report": report}
 
 def verify_contract(root, contract, approved_digest, receipts):
     assert_approved(contract, approved_digest)
