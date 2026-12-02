@@ -77,7 +77,11 @@ Six focused documentation-only workflows share the same local CLI: contract, bas
     python tools/install_skill.py --project TARGET --agent all --skill all --dry-run
     python tools/install_skill.py --project TARGET --agent all --skill all
 
-See [suite guide](docs/skills-suite.md). Recovery and release are documented workflows, not automated release or checkpoint engines. Actual agent behavior remains unmeasured.
+See [suite guide](docs/skills-suite.md). Recovery uses explicit checkpoint and resume CLI commands; release remains an advisory workflow. Actual agent behavior remains unmeasured.
+
+## Context recovery
+
+Capture structured handoffs with checkpoint and revalidate with resume. The commands do not run project checks or transfer authorization. See [context recovery](docs/context-recovery.md) for the workflow and trust boundaries.
 
 ## Verification status
 

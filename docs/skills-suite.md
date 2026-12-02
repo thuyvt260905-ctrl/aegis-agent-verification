@@ -16,4 +16,4 @@ Six standalone documentation-only skills share an explicitly approved local CLI.
 
 Repeat --skill to select a subset. Without --skill the original verification-only behavior is preserved. Existing differing files block the entire planned installation before writes. Codex and Antigravity share one layout; Claude Code and Cursor have separate layouts. No global settings are changed. Installation is not transactional if filesystem writes fail; inspect partial output before retrying.
 
-The recovery and release skills are advisory workflows, not automated context persistence or publication. All six skills remain experimental until live-agent behavior is measured. Use a separate reviewed CLI; executable bundling remains restricted to the existing experimental verification-only mode.
+Recovery uses explicit checkpoint and resume commands; release remains an advisory workflow, not automated publication. All six skills remain experimental until live-agent behavior is measured. Use a separate reviewed CLI; executable bundling remains restricted to the existing experimental verification-only mode.

@@ -21,4 +21,4 @@ compatibility: Requires a terminal-capable agent and a reviewed local AEGIS CLI 
 - Current gate, missing checks and known failures
 - Next action and unresolved authorization
 
-Exclude private conversation history, credentials and raw logs. This is a documented handoff workflow, not an automatic checkpoint engine.
+Exclude private conversation history, credentials and raw logs. Use the reviewed CLI checkpoint and resume commands for an explicit structured handoff. Keep the checkpoint digest separately; a successful capture is not a verification PASS. Resume rechecks current source and evidence; it does not execute project checks or grant authorization.
