@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "task_id": "demo",
+  "source_scope": [
+    "src",
+    "tests"
+  ],
+  "checks": [
+    {
+      "id": "unit",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 60
+    }
+  ],
+  "criteria": [
+    {
+      "id": "behavior",
+      "description": "The unit tests pass.",
+      "required_checks": [
+        "unit"
+      ]
+    }
+  ]
+}

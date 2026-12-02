@@ -1,0 +1,13 @@
+# Private and transient data
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+.venv/
+node_modules/
+dist/
+build/
+.aegis/
+internal/
+private/

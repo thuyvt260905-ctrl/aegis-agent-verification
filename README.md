@@ -1,0 +1,84 @@
+# AEGIS — Agent Verification
+
+**No proof. No pass.**
+
+A local, evidence-driven verification toolkit for AI-assisted software engineering. AEGIS connects an approved acceptance contract to current source fingerprints, check receipts, and reproducible re-execution.
+
+> Release candidate (v0.1.0-rc.1). Windows fixtures have been tested; see the verification status below. AEGIS is not a sandbox or a cryptographic attestation service.
+
+## Why AEGIS?
+
+A successful build is not necessarily completion of a task. Evidence may be missing, stale, or unrelated to the current code. AEGIS makes these conditions explicit:
+
+- Define acceptance criteria and the exact commands that cover them.
+- Fingerprint tracked and scoped non-ignored untracked source files, including dirty changes.
+- Execute approved checks and collect structured receipts.
+- Re-evaluate evidence against the current source and contract.
+- Replay checks; optionally require identical output digests.
+
+The gate returns **PASS**, **FAIL**, or **BLOCKED**, never a blanket guarantee of correctness.
+
+## Quick start
+
+Requirements: Python 3.11+ and Git. No third-party runtime Python packages.
+
+From a trusted checkout, run the self-contained synthetic demo:
+
+```sh
+python tools/demo.py
+```
+
+The demo creates a temporary Git fixture, verifies a passing check, changes the source, and verifies that the previous evidence is blocked.
+
+For your own project, review examples/contract.json and docs/runner.md. Use only trusted commands and obtain explicit approval of the exact contract and scope before running checks.
+
+```sh
+python aegis_cli.py digest --contract CONTRACT.json
+python aegis_cli.py run --root TARGET --contract CONTRACT.json --approved-digest APPROVED --seal
+python aegis_cli.py verify --root TARGET --contract CONTRACT.json --approved-digest APPROVED --evidence EVIDENCE.json --expected-digest SAVED
+python aegis_cli.py replay --root TARGET --contract CONTRACT.json --approved-digest APPROVED --evidence EVIDENCE.json --expected-digest SAVED
+```
+
+Persist run JSON to UTF-8 outside the source scope; store the expected digest separately. The digest itself does not grant approval.
+
+## Agent skill
+
+The portable skill is in skills/aegis-verification. Build and install from a reviewed checkout:
+
+```sh
+python tools/build_zipapp.py
+python tools/install_skill.py --project TARGET --agent all --bundle-cli --dry-run
+python tools/install_skill.py --project TARGET --agent all --bundle-cli
+```
+
+Project layouts for Codex, Antigravity, Claude Code and Cursor have passed installation and installed-CLI fixtures on Windows. Actual agent discovery and behavioral effectiveness have not yet been established. No global agent settings are changed.
+
+## Verification status
+
+| Area | Status |
+| --- | --- |
+| Windows Python 3.11 | Local fixture validation |
+| Linux/macOS | Pending hosted CI |
+| Agent model effectiveness | Not measured |
+| Independent security audit | Not completed |
+
+Synthetic engine measurements and methodology are in docs/engine-benchmark.json. They are not model benchmarks or evidence of superiority to another tool.
+
+## Security and limits
+
+Commands execute with caller privileges. Source scope is not a sandbox. The local receipt store and digest are not trusted attestations; a caller who controls all evidence may forge a receipt. Replay is re-execution, not an independent security principal. Keep approval and trusted execution separate, include relevant configuration in scope, and review the threat model in docs/security-review.md. Never submit credentials or private code in issues.
+
+## Development
+
+```sh
+python -m unittest discover -s tests -v
+python tools/validate_skill.py
+python tools/build_zipapp.py
+python tools/benchmark_engine.py --samples 3 --output benchmark.json
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).

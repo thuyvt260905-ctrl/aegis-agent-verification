@@ -1,0 +1,92 @@
+{
+  "method": "synthetic tracked 1 KiB files, one Python print check, warmed filesystem; includes Git and process startup",
+  "platform": "Windows",
+  "python": "3.11.9",
+  "rows": [
+    {
+      "files": 10,
+      "bytes": 10240,
+      "fingerprint": {
+        "samples": 3,
+        "median_ms": 132.72,
+        "min_ms": 124.018,
+        "max_ms": 156.839
+      },
+      "run": {
+        "samples": 3,
+        "median_ms": 542.761,
+        "min_ms": 505.986,
+        "max_ms": 619.392
+      },
+      "verify": {
+        "samples": 3,
+        "median_ms": 162.494,
+        "min_ms": 127.982,
+        "max_ms": 167.439
+      },
+      "replay": {
+        "samples": 3,
+        "median_ms": 942.23,
+        "min_ms": 920.011,
+        "max_ms": 966.24
+      }
+    },
+    {
+      "files": 100,
+      "bytes": 102400,
+      "fingerprint": {
+        "samples": 3,
+        "median_ms": 299.34,
+        "min_ms": 265.612,
+        "max_ms": 310.514
+      },
+      "run": {
+        "samples": 3,
+        "median_ms": 1163.91,
+        "min_ms": 1129.818,
+        "max_ms": 1225.647
+      },
+      "verify": {
+        "samples": 3,
+        "median_ms": 284.706,
+        "min_ms": 277.023,
+        "max_ms": 329.764
+      },
+      "replay": {
+        "samples": 3,
+        "median_ms": 1892.299,
+        "min_ms": 1833.415,
+        "max_ms": 2169.008
+      }
+    },
+    {
+      "files": 500,
+      "bytes": 512000,
+      "fingerprint": {
+        "samples": 3,
+        "median_ms": 755.713,
+        "min_ms": 714.952,
+        "max_ms": 820.522
+      },
+      "run": {
+        "samples": 3,
+        "median_ms": 3611.793,
+        "min_ms": 3204.097,
+        "max_ms": 4025.94
+      },
+      "verify": {
+        "samples": 3,
+        "median_ms": 796.731,
+        "min_ms": 788.052,
+        "max_ms": 872.553
+      },
+      "replay": {
+        "samples": 3,
+        "median_ms": 6041.561,
+        "min_ms": 5540.788,
+        "max_ms": 6473.751
+      }
+    }
+  ],
+  "limitations": "Not agent effectiveness, real application throughput, competitor comparison, or cold-cache benchmark."
+}
