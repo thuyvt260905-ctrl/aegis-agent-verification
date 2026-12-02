@@ -132,3 +132,17 @@ class DXTests(unittest.TestCase):
             code=main(["check","--root",str(self.root)])
         self.assertEqual(code,0,out.getvalue())
         self.assertIn("AEGIS PASS",out.getvalue())
+
+    def test_state_replaced_during_check_blocks_write(self):
+        self.cli("init")
+        contract_path=self.root/".aegis/contract.json"
+        contract=json.loads(contract_path.read_text())
+        def change_state(*args):
+            state=self.root/".aegis"
+            state.rename(self.root/"old-state")
+            state.mkdir()
+            return {"receipts":[],"report":{"status":"PASS","checks":{},"reasons":[]}}
+        with patch("aegis_dx.run_contract",side_effect=change_state):
+            code,report=self.cli("check","--approved-digest",canonical_digest(contract))
+        self.assertEqual(code,2)
+        self.assertFalse(list((self.root/".aegis").glob("evidence-*")))

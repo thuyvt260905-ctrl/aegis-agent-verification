@@ -214,8 +214,13 @@ def dispatch(args, load):
     if approved!=digest:
         raise ValueError("contract not approved")
     # Validate output destination before commands. Exclusive write prevents overwrite.
-    dest=state_dir(root,create=True)/("evidence-"+uuid.uuid4().hex+".json")
+    state=state_dir(root,create=True)
+    identity=state.stat()
+    dest=state/("evidence-"+uuid.uuid4().hex+".json")
     result=run_contract(root,contract,approved)
+    current=state_dir(root).stat()
+    if (identity.st_dev,identity.st_ino)!=(current.st_dev,current.st_ino):
+        raise ValueError("evidence directory changed during check")
     envelope=seal(result)
     write_new(dest,envelope)
     show({**result["report"],"approved_digest":digest,"evidence":str(dest),"bundle_digest":envelope["bundle_digest"]},args.format)

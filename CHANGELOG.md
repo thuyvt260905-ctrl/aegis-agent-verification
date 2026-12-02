@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.1 - Unreleased
+
+- Reproducible portable CLI builds with explicit license inclusion and version reporting.
+- Recheck the local evidence directory identity before persisting evidence.
+- Add packaged CLI workflow and reproducibility tests.
+- Document experimental alpha distribution boundaries and pending acceptance gates.
+
 ## R02 developer experience - Unreleased
 
 - Add project discovery and contract proposal without project execution.

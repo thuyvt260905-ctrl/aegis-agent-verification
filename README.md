@@ -4,7 +4,7 @@
 
 A local, evidence-driven verification toolkit for AI-assisted software engineering. AEGIS connects an approved acceptance contract to current source fingerprints, check receipts, and reproducible re-execution.
 
-> Release candidate (v0.1.0-rc.2). Windows fixture validation is in progress for this candidate; see the verification status below. AEGIS is not a sandbox or a cryptographic attestation service.
+> Experimental alpha candidate (v0.1.0-alpha.1). See the release evidence for the tested revision and environments. AEGIS is not a sandbox or a cryptographic attestation service.
 
 ## Why AEGIS?
 
@@ -50,6 +50,14 @@ Persist run JSON to UTF-8 outside the source scope; store the expected digest se
 
 See [developer workflow](docs/developer-experience.md) for explicit approval, current-source reporting and discovery limitations.
 
+## Portable CLI
+
+    python tools/build_zipapp.py
+    python dist/aegis.pyz --version
+    python dist/aegis.pyz --help
+
+Build from a reviewed checkout or use a separately verified release archive. The archive contains the runtime and license; skill installation is separate. See [alpha release scope](docs/alpha-readiness.md).
+
 ## Agent skill
 
 The portable skill is in skills/aegis-verification. Build and install from a reviewed checkout:
@@ -66,7 +74,7 @@ Project layouts for Codex, Antigravity, Claude Code and Cursor have passed insta
 
 | Area | Status |
 | --- | --- |
-| Windows Python 3.11-3.14 | Local fixture validation; see release evidence |
+| Windows Python 3.11, 3.12, 3.14 | See revision-specific release evidence; 3.13 not yet tested |
 | Linux/macOS | Pending hosted CI |
 | Agent model effectiveness | Not measured |
 | Independent security audit | Not completed |
