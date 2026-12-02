@@ -103,6 +103,10 @@ A dedicated hosted workflow creates an attested manifest binding test results an
 
 Build and inspect an installable wheel and source distribution from the reviewed source. The CLI exposes aegis-verify as well as aegis; the Python distribution has no runtime dependencies. PyPI publication is pending. See [distribution guide](docs/distribution.md) for offline installation and pinned Agent Skills discovery.
 
+## Release readiness
+
+The read-only [release gate](docs/release-readiness.md) checks revision-specific CI and attested Python distributions. A passing machine gate is not publication approval or a stable-release decision.
+
 ## Verification status
 
 | Area | Status |

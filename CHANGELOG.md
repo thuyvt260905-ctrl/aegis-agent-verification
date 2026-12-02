@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased - Release readiness
+
+- Add a read-only revision-specific release gate for CI status, package content and cryptographic provenance.
+- Document manual prerelease and Trusted Publishing requirements without enabling automatic publication.
+
 ## 0.1.0-alpha.2 - Unreleased
 
 - Add explicit Python packaging metadata, minimal wheel and sdist staging, offline install smoke tests, and hosted artifact attestation.

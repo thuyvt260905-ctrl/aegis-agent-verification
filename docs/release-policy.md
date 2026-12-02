@@ -9,6 +9,6 @@ Before publication:
 - Run secret scanning (for example Gitleaks), dependency/license review and a manual privacy review. Rotate any exposed credentials; deletion alone is insufficient.
 - Review third-party attributions; use only licensed material.
 - Run clean-clone installation and regression tests, then record actual results.
-- Publish only after authorized review. No remote repository or push is part of P0.
+- Publish only after authorized review. Use the revision-specific release gate described in [release readiness](release-readiness.md). Do not publish or label stable without separate authorization and review.
 
 Technical SKILL.md instructions are public deliverables; author them from scratch and keep them professional.
