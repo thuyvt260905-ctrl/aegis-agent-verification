@@ -95,6 +95,10 @@ The paired evaluation scorer and [benchmark protocol](docs/agent-benchmark.md) s
 
 An integrating host can use the read-only gate command to evaluate current sealed evidence before accepting completion. A model claim is diagnostic only. See [completion gate](docs/completion-gate.md). This is opt-in integration, not automatic interception of agent actions.
 
+## Trusted CI build evidence (experimental)
+
+A dedicated hosted workflow creates an attested manifest binding test results and the portable CLI digest to a reviewed source revision. The separate verifier requires GitHub CLI and explicit trust policy. See [trusted CI evidence](docs/trusted-ci-evidence.md). This is not an attestation of arbitrary local task receipts.
+
 ## Verification status
 
 | Area | Status |

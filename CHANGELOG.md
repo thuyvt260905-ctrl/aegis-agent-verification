@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased - Trusted CI build evidence
+
+- Add isolated build and signing jobs with pinned actions and scoped permissions.
+- Add external policy verification of attested manifests and matching CLI archives.
+
 ## Unreleased - Completion gate and compact guidance
 
 - Add an opt-in read-only completion gate that independently evaluates current sealed evidence and reports claim disagreement.
