@@ -1,5 +1,12 @@
 # Changelog
 
+## R02 developer experience - Unreleased
+
+- Add project discovery and contract proposal without project execution.
+- Add init, doctor, check and report CLI commands.
+- Require explicit approval, preserve sealed evidence, and recompute current status.
+- Reject zero collected unittest tests in generated contracts.
+
 ## 0.1.0-rc.2 - Unreleased
 
 - Stop scheduling checks after detected source drift.

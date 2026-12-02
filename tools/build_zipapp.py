@@ -6,7 +6,7 @@ import zipapp
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ("aegis_protocol.py","aegis_engine.py","aegis_cli.py","aegis_process.py","aegis_replay.py")
+MODULES = ("aegis_protocol.py","aegis_engine.py","aegis_cli.py","aegis_process.py","aegis_replay.py","aegis_dx.py")
 
 def build(target):
     target = Path(target).resolve()

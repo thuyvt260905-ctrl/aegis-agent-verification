@@ -41,6 +41,15 @@ python aegis_cli.py replay --root TARGET --contract CONTRACT.json --approved-dig
 
 Persist run JSON to UTF-8 outside the source scope; store the expected digest separately. The digest itself does not grant approval.
 
+## Simplified workflow
+
+    python aegis_cli.py doctor --root TARGET
+    python aegis_cli.py init --root TARGET --dry-run
+    python aegis_cli.py init --root TARGET
+    python aegis_cli.py check --root TARGET --approved-digest APPROVED
+
+See [developer workflow](docs/developer-experience.md) for explicit approval, current-source reporting and discovery limitations.
+
 ## Agent skill
 
 The portable skill is in skills/aegis-verification. Build and install from a reviewed checkout:
