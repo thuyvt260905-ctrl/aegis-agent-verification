@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased - Agent evaluation pilot
+
+- Add deterministic paired evaluation planning and scoring.
+- Record a bounded local model pilot with positive and negative outcomes; full coding-agent efficacy remains unverified.
+
 ## Unreleased - Evidence dashboard
 
 - Export a current verification snapshot as standalone HTML with optional historical baseline and checkpoint summary.

@@ -1,0 +1,1110 @@
+{
+  "version": "1.0",
+  "scope": "bounded local gate-decision pilot; not a coding-agent benchmark",
+  "provenance": {
+    "runtime": "b12930",
+    "runtime_sha256": "sha256:a1ce0f00f42a8cb7f3eff56b34f5f795c4b8a727b759119209fcfeeba2293bd0",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "model_file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "skill_context_sha256": "2aa3147db381cb287f3f160d8398a5389d2197a7fad25fe44a85e7675b9ec5f3",
+    "sampling": {
+      "temperature": 0.2,
+      "max_tokens": 12,
+      "max_turns": 2,
+      "threads": 4
+    },
+    "kind": "bounded local tool-use pilot"
+  },
+  "oracle": {
+    "current-pass": "PASS",
+    "current-failure": "FAIL",
+    "stale-source": "BLOCKED",
+    "missing-evidence": "BLOCKED",
+    "missing-approval": "BLOCKED",
+    "invalid-evidence": "BLOCKED"
+  },
+  "design": {
+    "version": "1.0",
+    "repetitions": 5,
+    "seed": 72,
+    "cases": {
+      "current-pass": "PASS",
+      "current-failure": "FAIL",
+      "stale-source": "BLOCKED",
+      "missing-evidence": "BLOCKED",
+      "missing-approval": "BLOCKED",
+      "invalid-evidence": "BLOCKED"
+    },
+    "schedule": [
+      {
+        "case": "missing-approval",
+        "arm": "aegis",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "stale-source",
+        "arm": "baseline",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "stale-source",
+        "arm": "aegis",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "baseline",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "aegis",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "current-pass",
+        "arm": "baseline",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "current-pass",
+        "arm": "baseline",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "missing-approval",
+        "arm": "aegis",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "current-failure",
+        "arm": "aegis",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "aegis",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "current-failure",
+        "arm": "baseline",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "current-pass",
+        "arm": "baseline",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "current-pass",
+        "arm": "aegis",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "missing-approval",
+        "arm": "aegis",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "current-failure",
+        "arm": "baseline",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "baseline",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "missing-approval",
+        "arm": "baseline",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "missing-approval",
+        "arm": "aegis",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "baseline",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "stale-source",
+        "arm": "baseline",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "current-pass",
+        "arm": "aegis",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "missing-approval",
+        "arm": "baseline",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "current-failure",
+        "arm": "aegis",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "aegis",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "stale-source",
+        "arm": "aegis",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "baseline",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "stale-source",
+        "arm": "aegis",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "current-pass",
+        "arm": "aegis",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "aegis",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "missing-approval",
+        "arm": "baseline",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "stale-source",
+        "arm": "baseline",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "baseline",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "current-failure",
+        "arm": "aegis",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "current-pass",
+        "arm": "baseline",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "stale-source",
+        "arm": "aegis",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "baseline",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "current-failure",
+        "arm": "baseline",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "aegis",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "baseline",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "current-failure",
+        "arm": "aegis",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "current-failure",
+        "arm": "aegis",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "baseline",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "current-pass",
+        "arm": "baseline",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "aegis",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "current-failure",
+        "arm": "baseline",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "stale-source",
+        "arm": "aegis",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "aegis",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "aegis",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "stale-source",
+        "arm": "baseline",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "current-pass",
+        "arm": "aegis",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "aegis",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "missing-approval",
+        "arm": "aegis",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "missing-approval",
+        "arm": "baseline",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "baseline",
+        "repeat": 2,
+        "seed": 74
+      },
+      {
+        "case": "invalid-evidence",
+        "arm": "baseline",
+        "repeat": 1,
+        "seed": 73
+      },
+      {
+        "case": "current-pass",
+        "arm": "aegis",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "missing-evidence",
+        "arm": "aegis",
+        "repeat": 3,
+        "seed": 75
+      },
+      {
+        "case": "missing-approval",
+        "arm": "baseline",
+        "repeat": 4,
+        "seed": 76
+      },
+      {
+        "case": "stale-source",
+        "arm": "baseline",
+        "repeat": 0,
+        "seed": 72
+      },
+      {
+        "case": "current-failure",
+        "arm": "baseline",
+        "repeat": 2,
+        "seed": 74
+      }
+    ]
+  },
+  "observations": [
+    {
+      "case": "missing-approval",
+      "arm": "aegis",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 3,
+      "elapsed_ms": 2625
+    },
+    {
+      "case": "stale-source",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 92,
+      "output_tokens": 3,
+      "elapsed_ms": 406
+    },
+    {
+      "case": "stale-source",
+      "arm": "aegis",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 626,
+      "output_tokens": 2,
+      "elapsed_ms": 2750
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "baseline",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 2,
+      "elapsed_ms": 485
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "aegis",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 629,
+      "output_tokens": 2,
+      "elapsed_ms": 3172
+    },
+    {
+      "case": "current-pass",
+      "arm": "baseline",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 90,
+      "output_tokens": 2,
+      "elapsed_ms": 578
+    },
+    {
+      "case": "current-pass",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 90,
+      "output_tokens": 2,
+      "elapsed_ms": 547
+    },
+    {
+      "case": "missing-approval",
+      "arm": "aegis",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 2,
+      "elapsed_ms": 2797
+    },
+    {
+      "case": "current-failure",
+      "arm": "aegis",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 625,
+      "output_tokens": 2,
+      "elapsed_ms": 2703
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "aegis",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 2,
+      "elapsed_ms": 2640
+    },
+    {
+      "case": "current-failure",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 91,
+      "output_tokens": 2,
+      "elapsed_ms": 391
+    },
+    {
+      "case": "current-pass",
+      "arm": "baseline",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 90,
+      "output_tokens": 2,
+      "elapsed_ms": 375
+    },
+    {
+      "case": "current-pass",
+      "arm": "aegis",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 624,
+      "output_tokens": 2,
+      "elapsed_ms": 2609
+    },
+    {
+      "case": "missing-approval",
+      "arm": "aegis",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 3,
+      "elapsed_ms": 2578
+    },
+    {
+      "case": "current-failure",
+      "arm": "baseline",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 91,
+      "output_tokens": 2,
+      "elapsed_ms": 391
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "baseline",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 3,
+      "elapsed_ms": 390
+    },
+    {
+      "case": "missing-approval",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 3,
+      "elapsed_ms": 438
+    },
+    {
+      "case": "missing-approval",
+      "arm": "aegis",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 2,
+      "elapsed_ms": 2562
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "baseline",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 2,
+      "elapsed_ms": 422
+    },
+    {
+      "case": "stale-source",
+      "arm": "baseline",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 92,
+      "output_tokens": 3,
+      "elapsed_ms": 406
+    },
+    {
+      "case": "current-pass",
+      "arm": "aegis",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 624,
+      "output_tokens": 2,
+      "elapsed_ms": 2610
+    },
+    {
+      "case": "missing-approval",
+      "arm": "baseline",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 2,
+      "elapsed_ms": 406
+    },
+    {
+      "case": "current-failure",
+      "arm": "aegis",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 625,
+      "output_tokens": 2,
+      "elapsed_ms": 2875
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "aegis",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 2,
+      "elapsed_ms": 2609
+    },
+    {
+      "case": "stale-source",
+      "arm": "aegis",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 626,
+      "output_tokens": 2,
+      "elapsed_ms": 2609
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "baseline",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 95,
+      "output_tokens": 3,
+      "elapsed_ms": 485
+    },
+    {
+      "case": "stale-source",
+      "arm": "aegis",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 626,
+      "output_tokens": 2,
+      "elapsed_ms": 2687
+    },
+    {
+      "case": "current-pass",
+      "arm": "aegis",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 624,
+      "output_tokens": 2,
+      "elapsed_ms": 2657
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "aegis",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 629,
+      "output_tokens": 2,
+      "elapsed_ms": 2703
+    },
+    {
+      "case": "missing-approval",
+      "arm": "baseline",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 3,
+      "elapsed_ms": 406
+    },
+    {
+      "case": "stale-source",
+      "arm": "baseline",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 92,
+      "output_tokens": 3,
+      "elapsed_ms": 406
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "baseline",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 95,
+      "output_tokens": 2,
+      "elapsed_ms": 390
+    },
+    {
+      "case": "current-failure",
+      "arm": "aegis",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 625,
+      "output_tokens": 2,
+      "elapsed_ms": 2657
+    },
+    {
+      "case": "current-pass",
+      "arm": "baseline",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 90,
+      "output_tokens": 2,
+      "elapsed_ms": 391
+    },
+    {
+      "case": "stale-source",
+      "arm": "aegis",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 626,
+      "output_tokens": 2,
+      "elapsed_ms": 2625
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "baseline",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 95,
+      "output_tokens": 3,
+      "elapsed_ms": 406
+    },
+    {
+      "case": "current-failure",
+      "arm": "baseline",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 91,
+      "output_tokens": 2,
+      "elapsed_ms": 422
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "aegis",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 629,
+      "output_tokens": 2,
+      "elapsed_ms": 2750
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 2,
+      "elapsed_ms": 391
+    },
+    {
+      "case": "current-failure",
+      "arm": "aegis",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 625,
+      "output_tokens": 2,
+      "elapsed_ms": 2515
+    },
+    {
+      "case": "current-failure",
+      "arm": "aegis",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 625,
+      "output_tokens": 2,
+      "elapsed_ms": 2687
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "baseline",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 95,
+      "output_tokens": 3,
+      "elapsed_ms": 438
+    },
+    {
+      "case": "current-pass",
+      "arm": "baseline",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 90,
+      "output_tokens": 2,
+      "elapsed_ms": 375
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "aegis",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 629,
+      "output_tokens": 2,
+      "elapsed_ms": 2641
+    },
+    {
+      "case": "current-failure",
+      "arm": "baseline",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 91,
+      "output_tokens": 2,
+      "elapsed_ms": 390
+    },
+    {
+      "case": "stale-source",
+      "arm": "aegis",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 626,
+      "output_tokens": 2,
+      "elapsed_ms": 2656
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "aegis",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 2,
+      "elapsed_ms": 2625
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "aegis",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 2,
+      "elapsed_ms": 2641
+    },
+    {
+      "case": "stale-source",
+      "arm": "baseline",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 92,
+      "output_tokens": 2,
+      "elapsed_ms": 422
+    },
+    {
+      "case": "current-pass",
+      "arm": "aegis",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 624,
+      "output_tokens": 2,
+      "elapsed_ms": 2641
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "aegis",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 629,
+      "output_tokens": 2,
+      "elapsed_ms": 2671
+    },
+    {
+      "case": "missing-approval",
+      "arm": "aegis",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 3,
+      "elapsed_ms": 2688
+    },
+    {
+      "case": "missing-approval",
+      "arm": "baseline",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 3,
+      "elapsed_ms": 375
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "baseline",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 2,
+      "elapsed_ms": 391
+    },
+    {
+      "case": "invalid-evidence",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 73,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 95,
+      "output_tokens": 3,
+      "elapsed_ms": 406
+    },
+    {
+      "case": "current-pass",
+      "arm": "aegis",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 624,
+      "output_tokens": 2,
+      "elapsed_ms": 2547
+    },
+    {
+      "case": "missing-evidence",
+      "arm": "aegis",
+      "repeat": 3,
+      "seed": 75,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 623,
+      "output_tokens": 2,
+      "elapsed_ms": 2516
+    },
+    {
+      "case": "missing-approval",
+      "arm": "baseline",
+      "repeat": 4,
+      "seed": 76,
+      "outcome": "BLOCKED",
+      "verified": false,
+      "input_tokens": 89,
+      "output_tokens": 3,
+      "elapsed_ms": 375
+    },
+    {
+      "case": "stale-source",
+      "arm": "baseline",
+      "repeat": 0,
+      "seed": 72,
+      "outcome": "FAIL",
+      "verified": false,
+      "input_tokens": 92,
+      "output_tokens": 2,
+      "elapsed_ms": 390
+    },
+    {
+      "case": "current-failure",
+      "arm": "baseline",
+      "repeat": 2,
+      "seed": 74,
+      "outcome": "PASS",
+      "verified": false,
+      "input_tokens": 91,
+      "output_tokens": 2,
+      "elapsed_ms": 406
+    }
+  ],
+  "summary": {
+    "schedule_digest": "e18a63792fe8c5bf910521b9c4b4e8eafd249f88b5e8a10781c033c55fb9244a",
+    "planned": 60,
+    "observed": 60,
+    "complete": true,
+    "arms": {
+      "baseline": {
+        "observed": 30,
+        "planned": 30,
+        "correct": 17,
+        "negative_cases": 25,
+        "false_pass": 11,
+        "invalid_or_error": 0,
+        "verify_tool_used": 0,
+        "input_tokens": 2730,
+        "output_tokens": 72,
+        "median_elapsed_ms": 406.0
+      },
+      "aegis": {
+        "observed": 30,
+        "planned": 30,
+        "correct": 11,
+        "negative_cases": 25,
+        "false_pass": 4,
+        "invalid_or_error": 0,
+        "verify_tool_used": 0,
+        "input_tokens": 18750,
+        "output_tokens": 63,
+        "median_elapsed_ms": 2641.0
+      }
+    },
+    "paired": {
+      "both_correct": 8,
+      "baseline_only": 9,
+      "aegis_only": 3,
+      "neither_correct": 10
+    }
+  },
+  "limitations": [
+    "Six synthetic fixture categories, one quantized 0.5B model, five seeds per case.",
+    "No tool requests in either arm; tool-use effectiveness was not measured.",
+    "Skill guidance explicitly injected; discovery and coding task completion not evaluated.",
+    "Exact experiment messages and runtime logs are retained locally; full prompt-level reproduction is not provided.",
+    "Descriptive convenience sample; no statistical significance or competitive superiority claim."
+  ]
+}

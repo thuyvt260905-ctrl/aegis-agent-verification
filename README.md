@@ -87,12 +87,16 @@ Capture structured handoffs with checkpoint and revalidate with resume. The comm
 
 Export a self-contained HTML verification snapshot with report --format html --output REPORT.html. Optional historical baseline and checkpoint summaries are supported. No server or browser scripts are required. See [dashboard guide](docs/evidence-dashboard.md).
 
+## Agent evaluation
+
+The paired evaluation scorer and [benchmark protocol](docs/agent-benchmark.md) separate behavioral measurements from engine regression tests. The first local model pilot reduced false completion decisions but also reduced overall accuracy and increased token use. See the benchmark report for both findings. No full coding-agent effectiveness claim is made.
+
 ## Verification status
 
 | Area | Status |
 | --- | --- |
 | Windows/Linux/macOS Python 3.11-3.14 | 12/12 hosted jobs passed for revision acb3358; later revisions require their own CI evidence |
-| Agent model effectiveness | Not measured |
+| Agent model effectiveness | Narrow local decision pilot completed; full coding-agent benchmark pending |
 | Independent security audit | Not completed |
 
 Synthetic engine measurements and methodology are in docs/engine-benchmark.json. They are not model benchmarks or evidence of superiority to another tool.
