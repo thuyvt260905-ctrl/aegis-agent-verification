@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-agent-verification"
+version = "0.1.0a2"
+description = "Evidence-driven completion verification for AI-assisted software engineering"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Repository = "https://github.com/thuyvt260905-ctrl/aegis-agent-verification"
+Issues = "https://github.com/thuyvt260905-ctrl/aegis-agent-verification/issues"
+
+[project.scripts]
+aegis = "aegis_cli:main"
+aegis-verify = "aegis_cli:main"
+
+[tool.setuptools]
+py-modules = ["aegis_protocol", "aegis_engine", "aegis_cli", "aegis_process", "aegis_replay", "aegis_dx", "aegis_recovery", "aegis_dashboard", "aegis_gate"]
+packages = ["aegis_schema_data"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+aegis_schema_data = "schemas"
+
+[tool.setuptools.package-data]
+aegis_schema_data = ["contract-v1.schema.json", "receipt-v1.schema.json"]

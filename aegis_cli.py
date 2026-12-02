@@ -25,7 +25,7 @@ def load(path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="aegis", description="Local completion verification")
-    parser.add_argument("--version", action="version", version="aegis 0.1.0-alpha.1")
+    parser.add_argument("--version", action="version", version="aegis 0.1.0-alpha.2")
     subs = parser.add_subparsers(dest="action", required=True)
     for action in ("digest", "fingerprint", "run", "verify", "replay"):
         p = subs.add_parser(action)

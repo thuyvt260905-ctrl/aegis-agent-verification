@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.2 - Unreleased
+
+- Add explicit Python packaging metadata, minimal wheel and sdist staging, offline install smoke tests, and hosted artifact attestation.
+- Document pinned skill distribution and maintainer-controlled publication.
+
 ## Unreleased - Trusted CI build evidence
 
 - Add isolated build and signing jobs with pinned actions and scoped permissions.

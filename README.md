@@ -99,6 +99,10 @@ An integrating host can use the read-only gate command to evaluate current seale
 
 A dedicated hosted workflow creates an attested manifest binding test results and the portable CLI digest to a reviewed source revision. The separate verifier requires GitHub CLI and explicit trust policy. See [trusted CI evidence](docs/trusted-ci-evidence.md). This is not an attestation of arbitrary local task receipts.
 
+## Python distribution (candidate)
+
+Build and inspect an installable wheel and source distribution from the reviewed source. The CLI exposes aegis-verify as well as aegis; the Python distribution has no runtime dependencies. PyPI publication is pending. See [distribution guide](docs/distribution.md) for offline installation and pinned Agent Skills discovery.
+
 ## Verification status
 
 | Area | Status |

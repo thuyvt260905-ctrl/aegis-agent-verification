@@ -27,7 +27,7 @@ class ReleaseTests(unittest.TestCase):
             p=build(Path(tmp)/"aegis.pyz")
             run=subprocess.run([sys.executable,str(p),"--version"],capture_output=True,text=True)
             self.assertEqual(run.returncode,0,run.stderr)
-            self.assertEqual(run.stdout.strip(),"aegis 0.1.0-alpha.1")
+            self.assertEqual(run.stdout.strip(),"aegis 0.1.0-alpha.2")
 
     def test_archive_cli_workflow(self):
         with tempfile.TemporaryDirectory() as tmp:

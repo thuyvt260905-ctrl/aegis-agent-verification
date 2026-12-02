@@ -6,7 +6,14 @@ import pkgutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SCHEMAS = {name: json.loads(pkgutil.get_data(__name__, "schemas/" + name + "-v1.schema.json").decode("utf-8")) for name in ("contract", "receipt")}
+def schema_bytes(name):
+    filename = name + "-v1.schema.json"
+    # Installed wheel has a uniquely named data package; source and ZipApp retain their layout.
+    if (ROOT / "aegis_schema_data" / "__init__.py").is_file():
+        return (ROOT / "aegis_schema_data" / filename).read_bytes()
+    return pkgutil.get_data(__name__, "schemas/" + filename)
+
+SCHEMAS = {name: json.loads(schema_bytes(name).decode("utf-8")) for name in ("contract", "receipt")}
 
 MAX_JSON_DEPTH = 64
 

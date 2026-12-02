@@ -1,0 +1,5 @@
+include README.md LICENSE pyproject.toml MANIFEST.in
+include aegis_*.py
+include schemas/__init__.py
+include schemas/contract-v1.schema.json
+include schemas/receipt-v1.schema.json

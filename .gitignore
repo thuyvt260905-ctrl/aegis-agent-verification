@@ -11,3 +11,4 @@ build/
 .aegis/
 internal/
 private/
+*.egg-info/
